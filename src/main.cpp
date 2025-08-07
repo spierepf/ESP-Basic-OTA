@@ -1,5 +1,7 @@
 #include <Arduino.h>
 
+#include "wifi.hpp"
+
 #include "esp_log.h"
 static const char* TAG = (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__);
 
@@ -11,8 +13,16 @@ void setup() {
   // put your setup code here, to run once:
   Serial.begin(MONITOR_SPEED);
   Serial.setDebugOutput(true);
+
+  pinMode(LED_BUILTIN, OUTPUT);
+  digitalWrite(LED_BUILTIN, HIGH);
+
+  wifi::setup();
+
+  digitalWrite(LED_BUILTIN, LOW);
 }
 
 void loop() {
   // put your main code here, to run repeatedly:
+  wifi::loop();
 }

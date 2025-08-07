@@ -1,6 +1,7 @@
 #include <Arduino.h>
 
 #include "wifi.hpp"
+#include "ota.hpp"
 
 #include "esp_log.h"
 static const char* TAG = (strrchr(__FILE__, '/') ? strrchr(__FILE__, '/') + 1 : __FILE__);
@@ -18,6 +19,7 @@ void setup() {
   digitalWrite(LED_BUILTIN, HIGH);
 
   wifi::setup();
+  ota::setup();
 
   digitalWrite(LED_BUILTIN, LOW);
 }
@@ -25,4 +27,5 @@ void setup() {
 void loop() {
   // put your main code here, to run repeatedly:
   wifi::loop();
+  ota::loop();
 }
